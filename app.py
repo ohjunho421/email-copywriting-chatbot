@@ -283,7 +283,7 @@ _gemini_min_interval = 3.0  # 최소 3초 간격 (분당 최대 20회)
 def call_gemini_with_fallback(prompt, timeout=180, max_retries=3, generation_config=None):
     """
     AI API 호출 with 자동 fallback + Rate Limiting
-    Claude Sonnet 4.5 (우선) → gemini-3-pro-preview → gemini-2.5-pro → gemini-2.5-flash
+    Claude Sonnet 4.5 (우선) → gemini-3-pro-preview → gemini-3.5-flash-lite → gemini-2.5-flash-lite
     """
     global _gemini_last_call_time
 
@@ -307,12 +307,12 @@ def call_gemini_with_fallback(prompt, timeout=180, max_retries=3, generation_con
         logger.debug(f"⏳ Rate limiting: {wait_time:.1f}초 대기")
         time.sleep(wait_time)
 
-    models = ['gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash']
+    models = ['gemini-3-pro-preview', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']
     last_error = None
     
     for model_index, model in enumerate(models):
         retry_count = 0
-        model_names = ['GEMINI(3-pro)', 'GEMINI(2.5-pro)', 'GEMINI(2.5-flash) [fallback]']
+        model_names = ['GEMINI(3-pro)', 'GEMINI(3.5-flash-lite)', 'GEMINI(2.5-flash-lite) [fallback]']
         model_name = model_names[model_index]
         
         # 첫 번째 모델은 max_retries번 재시도, 두 번째 모델은 1번만 시도

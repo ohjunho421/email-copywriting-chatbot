@@ -401,8 +401,8 @@ def correct_hallucinated_email_with_source(
         
         genai.configure(api_key=gemini_api_key)
         
-        # Fallback 로직: gemini-3-pro-preview 3회 시도 후 gemini-2.5-pro 1회 시도
-        models = ['gemini-3-pro-preview', 'gemini-2.5-pro']
+        # Fallback 로직: gemini-3-pro-preview 3회 시도 후 gemini-3.5-flash-lite 1회 시도
+        models = ['gemini-3-pro-preview', 'gemini-3.5-flash-lite']
         response = None
         last_error = None
         
